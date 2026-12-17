@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帕鲁双人助手 v05.1 · 使用说明与快捷键</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:#18334b;font:16px/1.65 "Microsoft YaHei UI",sans-serif}main{max-width:1070px;margin:auto;padding:36px 24px 80px}header{background:#123147;color:white;padding:24px 30px;border-radius:18px}h1,h2,p{margin:8px 0}h1{font-size:32px}h2{font-size:21px;margin-top:28px}small{letter-spacing:1px;color:#8fe3d4}section{background:white;padding:16px 24px;border-radius:14px;margin:16px 0}li{margin:7px 0}ol{padding-left:23px}b{color:#006d61}em{font-style:normal;color:#914021;background:#fff0e3}kbd,code{font:14px Consolas,monospace}kbd{padding:3px 6px;border:1px solid #ced7df;border-radius:5px;background:white;white-space:nowrap}table{width:100%;border-collapse:collapse;font-size:14px;background:white}td,th{padding:12px 10px;text-align:left;border-bottom:1px solid #dfe6ea}th{background:#16405a;color:white;position:sticky;top:0}td:nth-child(2){min-width:156px}td:nth-child(4){white-space:nowrap}button,input{font:inherit;padding:6px 12px;border:1px solid #bdcfd9;border-radius:8px;background:white;margin:4px 2px}button{cursor:pointer}button.active{background:#006d61;color:white}nav{margin:15px 0}tr:hover{background:#eef9f7}.list{overflow:auto;max-height:75vh}@media print{nav{display:none}.list{max-height:none;overflow:visible}tr{break-inside:avoid}th{color:black}}
+</style>
+<main>
+<header>
+<small>PALWORLD　/　STEAM 1.1.0.106683　/　BUILD 27199634</small>
+<h1>双人助手 v05.1　测试版</h1>手动连接　·　48 项开关与操作　·　20 项可尝试双人同步</header>
+<section>
+<b>只在你的私人测试世界试用</b>
+<p>本版通过了离线模拟，尚未在两台电脑间实测。双人同步在房主电脑上处理两名角色，朋友无需启动助手。朋友本地的显示、移动预测、菜单和最终结果可能不同。加入他人房间或连接专服时无法使用。</p>
+<ol>
+<li>先关闭旧助手和其他修改表。把 <b>你的私人测试世界</b> 的多人模式设为开启，由你从“开始游戏”进入。运行 Palworld-Duo-v05.1.exe，下坐骑后点<b>连接游戏</b>。核对世界名，确认是测试档。先点“立即备份”，等提示已备份。</li>
+<li>仅邀一位朋友加入，双方下坐骑并等待载入。双方同意本次改动后，房主勾选右上角确认框。勾选只解除暂停，个人功能仍仅作用于房主，世界规则可能影响双方。</li>
+<li>点<b>开启双人同步</b>，再点需要的功能或用快捷键。也可先开个人功能，再开同步。房主必须先满足该功能的条件，例如穿上护盾或拿出武器。<b>●双</b> 表示房主端已为两人执行，<em>●候</em> 表示同伴条件未满足，等表示房主在等装备或帕鲁。效果以双方游戏内实测为准。</li>
+<li>只关同步会保留房主开关和世界规则。退出、换人、上坐骑或切换存档前请用 <kbd>Ctrl + F12</kbd> 全关，再点“断开并还原”。重连、身份变化或加入第三人会暂停并清除确认。若提示跳过恢复，请双方退出并重进世界。已获得的物品、经验、点数、已补的状态值和完成的建筑不会自动回滚。</li>
+</ol>
+<p>左边小方框用来选择常用项。<kbd>Ctrl + F10</kbd> 切换常用组，<kbd>Ctrl + F12</kbd> 全关并取消等待。快捷键在游戏前台使用，Num 指右侧数字小键盘，请开启 Num Lock。保存配置会记住各世界的参数与常用组，重新打开仍需手动连接、确认和启用。</p>
+</section>
+<h2>先和朋友试这三件事</h2>
+<section>
+<ol>
+<li>两人各冲刺一段，记录体力变化。开启双人同步和 Num 5，再分别冲刺。全关后再对比一次。体力也受世界规则影响，建议再用两人护盾或连续跳跃单独复查。</li>
+<li>两人穿护盾，打开 Num 3，分别受到轻微伤害。核对同伴端护盾变化。切换角色或取下装备前先关闭。重连后双方确认框应重置。</li>
+<li>双方先关闭菜单，房主将免材料填 0，按 Ctrl + Num 6、7、8。分别尝试在作业台做 1 颗普通球、放 1 个木箱，核对材料数、实际领取、建筑完成和重进后的结果。若朋友仍见缺料或按钮灰色，先由房主制作、建造，再把成品放进共享箱。</li>
+</ol>
+<p>
+<em>只做 1 件，别拉到最大数量。</em> v04 房主单人实测曾看到异常大数。普通作业台的 99 件限制仅在房主端尝试生效。配方填 1 改为需一份木材。仍需解锁科技并满足放置条件。</p>
+</section>
+<h2>功能与快捷键</h2>
+<p>“双人”是本版额外处理的 20 项。“规则或数据”由房主调整，可能影响全房。“房主个人”不对同伴重复执行。“附近 AI”可能影响双方帕鲁。数值列是默认值。</p>
+<nav>
+<input id="q" aria-label="查找功能" placeholder="搜索功能或快捷键">
+<button class="active" data-s="">全部</button>
+<button data-s="双人">双人</button>
+<button data-s="房主个人">房主个人</button>
+<button data-s="规则或数据">规则或数据</button>
+<button data-s="附近 AI">附近 AI</button>　<span id="num">48 项</span>
+</nav>
+<div class="list">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>功能</th>
+<th>快捷键</th>
+<th>处理范围</th>
+<th>数值</th>
+<th>条件与限制</th>
+</tr>
+</thead>
+<tbody>
+<tr data-group="双人">
+<td>1</td><td>无敌模式</td><td>
+<kbd>Num 1</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>不保证免疫剧情死亡或地形伤害</td>
+</tr>
+<tr data-group="双人">
+<td>2</td><td>锁定当前生命</td><td>
+<kbd>Num 2</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>锁定开启时的生命值，保留更高的回血量</td>
+</tr>
+<tr data-group="双人">
+<td>3</td><td>无限护盾</td><td>
+<kbd>Num 3</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>两人分别穿好护盾。</td>
+</tr>
+<tr data-group="双人">
+<td>4</td><td>满饱腹度</td><td>
+<kbd>Num 4</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td> 同时调整世界规则。</td>
+</tr>
+<tr data-group="双人">
+<td>5</td><td>无限体力</td><td>
+<kbd>Num 5</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td> 同时调整世界规则。</td>
+</tr>
+<tr data-group="双人">
+<td>6</td><td>降低敌人索敌</td><td>
+<kbd>Num 6</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>影响 AI 选敌，不清除已产生的仇恨</td>
+</tr>
+<tr data-group="双人">
+<td>7</td><td>关闭体温判定</td><td>
+<kbd>Num 7</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>已存在的异常状态可能保留</td>
+</tr>
+<tr data-group="规则或数据">
+<td>8</td><td>捕获倍率</td><td>
+<kbd>Num 8</kbd>
+</td><td>规则或数据</td><td>100</td><td>满 100 倍时普通球等级参数升至 64，受限目标除外，非必抓</td>
+</tr>
+<tr data-group="规则或数据">
+<td>9</td><td>稀有刷新参数</td><td>
+<kbd>Num 9</kbd>
+</td><td>规则或数据</td><td>100</td><td>只影响后续符合条件的刷新，非必出</td>
+</tr>
+<tr data-group="规则或数据">
+<td>10</td><td>常规掉落率 100%</td><td>
+<kbd>Num 0</kbd>
+</td><td>规则或数据</td><td>—</td><td>普通掉落表内非零概率项，不改区域专属池</td>
+</tr>
+<tr data-group="规则或数据">
+<td>11</td><td>击杀掉落倍率</td><td>
+<kbd>Num .</kbd>
+</td><td>规则或数据</td><td>3</td><td>—</td>
+</tr>
+<tr data-group="规则或数据">
+<td>12</td><td>超高伤害</td><td>
+<kbd>Num *</kbd>
+</td><td>规则或数据</td><td>—</td><td>玩家攻击倍率 1000，不保证一击击杀</td>
+</tr>
+<tr data-group="规则或数据">
+<td>13</td><td>攻击倍率</td><td>
+<kbd>Num +</kbd>
+</td><td>规则或数据</td><td>3</td><td>—</td>
+</tr>
+<tr data-group="规则或数据">
+<td>14</td><td>防御倍率</td><td>
+<kbd>Num -</kbd>
+</td><td>规则或数据</td><td>5</td><td>受到的伤害按倍率倒数计算</td>
+</tr>
+<tr data-group="房主个人">
+<td>15</td><td>金币数量</td><td>
+<kbd>Ctrl+Num 1</kbd>
+</td><td>房主个人</td><td>50000</td><td>仅改背包里已有的金币，一次写入</td>
+</tr>
+<tr data-group="房主个人">
+<td>16</td><td>背包格数量</td><td>
+<kbd>Ctrl+Num 2</kbd>
+</td><td>房主个人</td><td>99</td><td>在底部选择格号，左上第 1 格。修改可堆叠物品</td>
+</tr>
+<tr data-group="双人">
+<td>17</td><td>负重系数归零</td><td>
+<kbd>Ctrl+Num 3</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>移动一件物品可触发重算 同时调整世界规则。</td>
+</tr>
+<tr data-group="规则或数据">
+<td>18</td><td>装备不耗耐久</td><td>
+<kbd>Ctrl+Num 4</kbd>
+</td><td>规则或数据</td><td>—</td><td>减少新消耗，不修复已有损耗</td>
+</tr>
+<tr data-group="双人">
+<td>19</td><td>食物保鲜</td><td>
+<kbd>Ctrl+Num 5</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>冻结当前背包腐败进度，不能还原变质食物 同时调整世界规则。</td>
+</tr>
+<tr data-group="规则或数据">
+<td>20</td><td>制作免材料</td><td>
+<kbd>Ctrl+Num 6</kbd>
+</td><td>规则或数据</td><td>0</td><td>0 免材料，1 用一份木材。先关菜单，普通作业台限量保护仍需核对数量 只改主机配方，朋友端可能仍需材料。</td>
+</tr>
+<tr data-group="规则或数据">
+<td>21</td><td>建造免材料</td><td>
+<kbd>Ctrl+Num 7</kbd>
+</td><td>规则或数据</td><td>0</td><td>先关菜单。0 免材料，1 用一份木材。0/0 仍可放置，需解锁科技 只改主机配方，朋友端可能仍需材料。</td>
+</tr>
+<tr data-group="规则或数据">
+<td>22</td><td>快速制作和建造</td><td>
+<kbd>Ctrl+Num 8</kbd>
+</td><td>规则或数据</td><td>—</td><td>切换后新建的任务生效，保留原有零耗时配方 只改主机配方，朋友端可能仍需材料。</td>
+</tr>
+<tr data-group="规则或数据">
+<td>23</td><td>暂停昼夜流逝</td><td>
+<kbd>Ctrl+Num 9</kbd>
+</td><td>规则或数据</td><td>—</td><td>若当前世界已缓存昼夜时长，可能不生效</td>
+</tr>
+<tr data-group="规则或数据">
+<td>24</td><td>昼夜流速</td><td>
+<kbd>Ctrl+Num 0</kbd>
+</td><td>规则或数据</td><td>0.5</td><td>同步调整白天与夜晚，部分场景会缓存</td>
+</tr>
+<tr data-group="规则或数据">
+<td>25</td><td>游戏速度</td><td>
+<kbd>Ctrl+Num .</kbd>
+</td><td>规则或数据</td><td>2.5</td><td>世界时间缩放，不影响系统时钟</td>
+</tr>
+<tr data-group="双人">
+<td>26</td><td>帕鲁锁定生命</td><td>
+<kbd>Alt+Num 1</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>对已加载的随身帕鲁生效，可勾选自动跟随</td>
+</tr>
+<tr data-group="双人">
+<td>27</td><td>帕鲁满饱腹度</td><td>
+<kbd>Alt+Num 2</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>对已加载的随身帕鲁生效，可勾选自动跟随</td>
+</tr>
+<tr data-group="双人">
+<td>28</td><td>帕鲁满 SAN</td><td>
+<kbd>Alt+Num 3</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>对已加载的随身帕鲁生效，可勾选自动跟随</td>
+</tr>
+<tr data-group="双人">
+<td>29</td><td>出战帕鲁无限体力</td><td>
+<kbd>Alt+Num 4</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>对已加载的随身帕鲁生效，可勾选自动跟随</td>
+</tr>
+<tr data-group="双人">
+<td>30</td><td>帕鲁技能冷却加速</td><td>
+<kbd>Alt+Num 5</kbd>
+</td><td>
+<b>双人</b>
+</td><td>100</td><td>主动技能冷却倍率，动作和 AI 等待仍需时间</td>
+</tr>
+<tr data-group="双人">
+<td>31</td><td>当前武器无限弹匣</td><td>
+<kbd>Alt+Num 6</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>需至少 2 发同型号备用弹。开启跟随后可换枪，整理背包前关闭 同伴只尝试弹匣开关，不补写其背包弹药。</td>
+</tr>
+<tr data-group="双人">
+<td>32</td><td>缩短爪钩等武器冷却</td><td>
+<kbd>Alt+Num 7</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>仅修改带有冷却计时的武器</td>
+</tr>
+<tr data-group="规则或数据">
+<td>33</td><td>超高经验</td><td>
+<kbd>Alt+Num 8</kbd>
+</td><td>规则或数据</td><td>—</td><td>经验收益 100 倍，升级会存档</td>
+</tr>
+<tr data-group="规则或数据">
+<td>34</td><td>经验倍率</td><td>
+<kbd>Alt+Num 9</kbd>
+</td><td>规则或数据</td><td>5</td><td>获得的经验会存档</td>
+</tr>
+<tr data-group="房主个人">
+<td>35</td><td>可用属性点</td><td>
+<kbd>Alt+Num 0</kbd>
+</td><td>房主个人</td><td>10</td><td>一次写入，可能存档。重新打开对应页面查看</td>
+</tr>
+<tr data-group="房主个人">
+<td>36</td><td>科技点</td><td>
+<kbd>Alt+Num .</kbd>
+</td><td>房主个人</td><td>100</td><td>一次写入，可能存档。重新打开对应页面查看</td>
+</tr>
+<tr data-group="房主个人">
+<td>37</td><td>古代科技点</td><td>
+<kbd>Alt+Num +</kbd>
+</td><td>房主个人</td><td>50</td><td>一次写入，可能存档。重新打开对应页面查看</td>
+</tr>
+<tr data-group="双人">
+<td>38</td><td>玩家动作速度</td><td>
+<kbd>Alt+Num -</kbd>
+</td><td>
+<b>双人</b>
+</td><td>1.5</td><td> 同伴端操作可能受本地计算影响。</td>
+</tr>
+<tr data-group="附近 AI">
+<td>39</td><td>附近 AI 速度</td><td>
+<kbd>Alt+Num /</kbd>
+</td><td>附近 AI</td><td>0.5</td><td>影响当前已加载的非玩家角色，可能包括友方</td>
+</tr>
+<tr data-group="双人">
+<td>40</td><td>地面移动倍率</td><td>
+<kbd>Alt+Num *</kbd>
+</td><td>
+<b>双人</b>
+</td><td>1.8</td><td>仅地面步行和冲刺，部分动作会重算速度 同伴端操作可能受本地计算影响。</td>
+</tr>
+<tr data-group="双人">
+<td>41</td><td>起跳速度</td><td>
+<kbd>Alt+Ins</kbd>
+</td><td>
+<b>双人</b>
+</td><td>1100</td><td>初始一般为 700，数值过高有坠落风险 同伴端操作可能受本地计算影响。</td>
+</tr>
+<tr data-group="双人">
+<td>42</td><td>连续跳跃</td><td>
+<kbd>Alt+Del</kbd>
+</td><td>
+<b>双人</b>
+</td><td>—</td><td>将角色连续跳跃次数上限提高到 9999 同伴端操作可能受本地计算影响。</td>
+</tr>
+<tr data-group="规则或数据">
+<td>43</td><td>等级基础生命</td><td>
+<kbd>Shift+F1</kbd>
+</td><td>规则或数据</td><td>1500</td><td>基础生命值，不含加点。最终上限可能需角色重算</td>
+</tr>
+<tr data-group="房主个人">
+<td>44</td><td>最大护盾</td><td>
+<kbd>Shift+F2</kbd>
+</td><td>房主个人</td><td>1000</td><td>卸下护盾前请关闭</td>
+</tr>
+<tr data-group="房主个人">
+<td>45</td><td>最大饱腹度</td><td>
+<kbd>Shift+F3</kbd>
+</td><td>房主个人</td><td>200</td><td>角色属性可能写入存档</td>
+</tr>
+<tr data-group="房主个人">
+<td>46</td><td>最大体力</td><td>
+<kbd>Shift+F4</kbd>
+</td><td>房主个人</td><td>300</td><td>角色属性可能写入存档</td>
+</tr>
+<tr data-group="房主个人">
+<td>47</td><td>工作速度</td><td>
+<kbd>Shift+F5</kbd>
+</td><td>房主个人</td><td>1000</td><td>角色属性可能写入存档</td>
+</tr>
+<tr data-group="房主个人">
+<td>48</td><td>负重上限</td><td>
+<kbd>Shift+F6</kbd>
+</td><td>房主个人</td><td>3000</td><td>重新打开背包查看，装备变化可能触发重算</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>文件与备份</h2>
+<p>桌面版无需安装 CE。完整解压后保留 Palworld-Duo-v05.1.exe 和 PalDuoLua53.dll 在同一个文件夹。备用 CT 用 CE 7.7 x64 打开，勾选第一行手动连接。两种入口只用一个。配置和备份沿用本机游戏目录。配置为 <code>%LOCALAPPDATA%\Pal\PalDaily05-世界编号.ini</code>，备份位于 <code>%LOCALAPPDATA%\Pal\CE-Solo-Backups</code>。自动备份仅在连接有效且未暂停时运行，约每 15 分钟一次，轮换 6 份，备份当前已落盘文件。首次联机前请另存一份测试存档。</p>
+</main>
+<script>
+let group='';const query=document.querySelector('#q');function update(){let n=0;document.querySelectorAll('tbody tr').forEach(r=>{r.hidden=!!((group&&r.dataset.group!==group)||!r.textContent.toLowerCase().includes(query.value.trim().toLowerCase()));if(!r.hidden)n++});document.querySelector('#num').textContent=n+' 项'}query.oninput=update;document.querySelectorAll('button').forEach(b=>b.onclick=()=>{group=b.dataset.s;document.querySelectorAll('button').forEach(z=>z.classList.toggle('active',z===b));update()})
+</script>
+</html>

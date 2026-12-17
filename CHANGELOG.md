@@ -1,5 +1,11 @@
 # 版本记录
 
+## [v05.1](https://github.com/Toby0918/Palworld-Duo-Helper/releases/tag/v05.1) · 2026-12-17 · 便携测试版
+
+- 桌面程序改用同目录的 Lua 5.3.6 运行库，不需要安装或启动 Cheat Engine。
+- 在加载前检查配套 DLL 的 SHA-256，新增 `--check-runtime` 离线自检。
+- 保留 v05 游戏逻辑、CT、手动连接、常用配置与备份路径。使用 CT 仍需 CE 7.7。
+
 ## [v05](https://github.com/Toby0918/Palworld-Duo-Helper/releases/tag/v05) · 2026-12-17 · 测试版
 
 - 保留 48 项操作、手动连接、常用组和备份功能。原版单人助手与房主助手可以保留，使用时只打开一种入口。

@@ -1,4 +1,4 @@
-"""Build v05 locally with the Windows x64 .NET compiler and CE 7.7 Lua runtime."""
+"""Build v05.1 locally with the Windows x64 .NET compiler and upstream Lua."""
 import argparse
 import ctypes as c
 import hashlib
@@ -14,13 +14,12 @@ parser.add_argument('--test', action='store_true', help='run the offline model a
 opts = parser.parse_args()
 if sys.platform != 'win32' or c.sizeof(c.c_void_p) != 8 or not __debug__:
     raise SystemExit('Use 64-bit Python for Windows with assertions enabled.')
-lua = Path(r'C:\Program Files\Cheat Engine\lua53-64.dll')
-expected = 'c95dcdfa0f60f97b43d970d77fd1bb907af4de04b500a3c89a99600b20b35bd2'
-if not lua.is_file() or hashlib.sha256(lua.read_bytes()).hexdigest() != expected:
-    raise SystemExit('CE 7.7 x64 Lua runtime missing or different. See docs/BUILD.md.')
+from lua_runtime import build_runtime
 project = Path(__file__).resolve().parent
 out = project / 'build'
 out.mkdir(exist_ok=True)
+lua = build_runtime(out)
+runtime_hash = hashlib.sha256(lua.read_bytes()).hexdigest().upper()
 for name in ('App.cs', 'core.lua', 'desktop.lua', 'keys.cs', 'pal.ico'):
     shutil.copyfile(project / 'src' / name, out / name)
 os.chdir(out)
@@ -76,16 +75,18 @@ ET.SubElement(root,'UserdefinedSymbols')
 ET.indent(root)
 ET.ElementTree(root).write(ct,encoding='utf-8',xml_declaration=True)
 assert s in ET.parse(ct).find('.//AssemblerScript').text and ET.parse(ct).find('.//LuaScript') is None
-exe=base+'.exe'
+exe='Palworld-Duo-v05.1.exe'
 cs=read('App.cs').replace('// KEY_INSERT',read('keys.cs'))
+cs=cs.replace('LUA_BUILD_SHA256',runtime_hash)
 Path('compile.cs').write_text(cs,encoding='utf-8-sig')
 args=[r'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe','/nologo','/target:winexe','/platform:x64','/optimize+','/out:'+exe,'/resource:embedded.lua,daily','/r:System.Drawing.dll','/r:System.Windows.Forms.dll']
 if Path('pal.ico').exists():args+=['/win32icon:pal.ico']
 subprocess.run(args+['compile.cs'],check=True)
+subprocess.run([str(out / exe), '--check-runtime'], check=True, timeout=15)
 print('OK Lua, Win64, CT manual',exe)
 dll.lua_close(L)
 if opts.test:
-    for name in ('fixture.lua', 'checks.lua', 'fake.lua', 'scope.py', 'win_test.py'):
+    for name in ('fixture.lua', 'checks.lua', 'fake.lua', 'scope.py', 'win_test.py', 'portable.py'):
         shutil.copyfile(project / 'tests' / name, out / name)
-    subprocess.run([sys.executable, '-B', '-X', 'utf8', 'win_test.py'], check=True)
-
+    for script in ('win_test.py', 'portable.py'):
+        subprocess.run([sys.executable, '-B', '-X', 'utf8', script], check=True)

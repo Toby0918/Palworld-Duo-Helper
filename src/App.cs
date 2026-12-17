@@ -17,7 +17,42 @@ using Timer=System.Windows.Forms.Timer;
 
 class Daily : Form {
  const string game="Palworld-Win64-Shipping";
- const string dll=@"C:\Program Files\Cheat Engine\lua53-64.dll";
+ const string dll="PalDuoLua53.dll";
+ const string expectedLua="LUA_BUILD_SHA256";
+
+ // Keep the checked file open until the first P/Invoke has resolved it.
+ static P NewRuntime(){
+  string path=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,dll);
+  if(!File.Exists(path))throw new FileNotFoundException("缺少 "+dll+"，请把整个 ZIP 解压到同一文件夹。");
+  using(var f=File.OpenRead(path))
+  using(var sha=SHA256.Create()){
+   if(BitConverter.ToString(sha.ComputeHash(f)).Replace("-","")!=expectedLua)
+    throw new InvalidDataException("运行库校验失败，请重新下载并完整解压官方项目发布包。");
+   P state=luaL_newstate();
+   if(state==P.Zero)throw new OutOfMemoryException();
+   luaL_openlibs(state);
+   return state;
+  }
+ }
+
+ // This path never opens the game or runs the embedded modification script.
+ static int CheckRuntime(){
+  P state=P.Zero;
+  try{
+   state=NewRuntime();
+   byte[] check=Encoding.UTF8.GetBytes("assert(_VERSION=='Lua 5.3' and string.packsize('j')==8)");
+   if(luaL_loadbufferx(state,check,(P)check.Length,"runtime","t")!=0 ||
+      lua_pcallk(state,0,0,0,P.Zero,P.Zero)!=0)return 4;
+   using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("daily"))
+   using(var r=new BinaryReader(stream)){
+    byte[] code=r.ReadBytes((int)stream.Length);
+    return luaL_loadbufferx(state,code,(P)code.Length,"daily","t")==0 ? 0 : 5;
+   }
+  }catch(FileNotFoundException){return 2;}
+  catch(InvalidDataException){return 3;}
+  catch(Exception){return 6;}
+  finally{if(state!=P.Zero)lua_close(state);}
+ }
  static string dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),@"Pal\CE-Solo-Backups");
  [DllImport("kernel32.dll",SetLastError=true)] static extern P OpenProcess(int flags,bool inherit,int pid);
  [DllImport("kernel32.dll")] static extern bool CloseHandle(P h);
@@ -29,19 +64,33 @@ class Daily : Form {
  [DllImport("user32.dll")] static extern short GetAsyncKeyState(int v);
  [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
  [UnmanagedFunctionPointer(CC.Cdecl)] delegate int Bridge(P state);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern P luaL_newstate();
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern void luaL_openlibs(P l);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern void lua_close(P l);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern int luaL_loadbufferx(P l,byte[] d,P n,string name,string mode);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern int lua_pcallk(P l,int n,int r,int e,P ctx,P k);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern long lua_tointegerx(P l,int i,P p);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern int lua_toboolean(P l,int i);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern P lua_tolstring(P l,int i,out P len);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern void lua_pushboolean(P l,int val);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern void lua_pushnil(P l);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern P lua_pushlstring(P l,byte[] d,P n);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern void lua_pushinteger(P l,long val);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern void lua_pushcclosure(P l,Bridge f,int n);
+ [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory)]
  [DllImport(dll,CallingConvention=CC.Cdecl)] static extern void lua_setglobal(P l,string key);
  P L,handle,addr;
  int pid;
@@ -51,7 +100,7 @@ class Daily : Form {
  readonly Timer timer=new Timer{Interval=20};
  static Color ink=Color.FromArgb(25,47,68),teal=Color.FromArgb(0,112,101), faint=Color.FromArgb(82,103,125),bg=Color.FromArgb(243,247,250),rust=Color.FromArgb(162,66,32);
  bool connected,closing,inLua,disconnect;
- 
+
  double scale;
  Label notice;
  static byte[] Data(P l,int i){
@@ -170,7 +219,7 @@ class Daily : Form {
  }
  void Landing(string msg){
   SuspendLayout();ClearUi();SizeUi(540,350);
-  Make("section","v",32,18,476,30,"PALWORLD     /     STEAM   1.1.0.106683      ·      v05");
+  Make("section","v",32,18,476,30,"PALWORLD     /     STEAM   1.1.0.106683      ·      v05.1");
   Make("heading","logo",30,53,490,42,"幻兽帕鲁   双人助手 · 测试版");
   Make("note","guide",32,106,486,54,"从开始游戏进入自己的世界（单人或房主），下坐骑。\n只在点击连接时检查游戏。连接后所有修改默认关闭。");
   var b=Make("master","connect",32,180,476,51,"连接游戏");
@@ -181,10 +230,7 @@ class Daily : Form {
  void Connect(){
   if(connected||inLua)return;
   try{
-   if(!File.Exists(dll))throw new Exception("未找到本机 CE 7.7 的 Lua 运行库。请使用配套 CT。");
-   using(var sha=SHA256.Create())using(var f=File.OpenRead(dll))
-    if(BitConverter.ToString(sha.ComputeHash(f)).Replace("-","")!="C95DCDFA0F60F97B43D970D77FD1BB907AF4DE04B500A3C89A99600B20B35BD2")throw new Exception("本机 Lua 运行库版本已变化，请使用配套 CT。");
-   Directory.CreateDirectory(dir);L=luaL_newstate();luaL_openlibs(L);callback=Dispatch;
+   L=NewRuntime();Directory.CreateDirectory(dir);callback=Dispatch;
    lua_pushcclosure(L,callback,0);lua_setglobal(L,"native");disconnect=false;
    SuspendLayout();ClearUi();SizeUi(1216,866);
    using(var r=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("daily")))Run(r.ReadToEnd());
@@ -218,7 +264,7 @@ class Daily : Form {
   }catch(Exception e){Detach("连接已停止    "+e.Message);}
  }
  Daily(){
-  Text="幻兽帕鲁  ·  双人助手 · 测试版 v05";BackColor=bg;FormBorderStyle=FormBorderStyle.FixedSingle;
+  Text="幻兽帕鲁  ·  双人助手 · 测试版 v05.1";BackColor=bg;FormBorderStyle=FormBorderStyle.FixedSingle;
   AutoScaleMode=AutoScaleMode.None;MaximizeBox=false;StartPosition=FormStartPosition.Manual;DoubleBuffered=true;
   Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   timer.Tick+=delegate{Poll();};
@@ -229,6 +275,8 @@ class Daily : Form {
 #endif
  }
  [STAThread]static void Main(){
+  var args=Environment.GetCommandLineArgs();
+  if(args.Length==2 && args[1]=="--check-runtime"){Environment.ExitCode=CheckRuntime();return;}
   SetProcessDPIAware();Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
   bool first;using(var guard=new Mutex(true,@"Local\PalDaily03_Solo",out first)){
    if(!first){MessageBox.Show("助手已打开，请从任务栏切回。","幻兽帕鲁");return;}

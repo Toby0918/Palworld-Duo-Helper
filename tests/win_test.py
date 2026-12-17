@@ -14,7 +14,7 @@ harness=r'''
  static void Must(bool x,string why){if(!x)throw new Exception(why);}
  void Verify(){
   Must(!connected && handle==P.Zero && L==P.Zero && pid==0 && controls.ContainsKey("connect"),"manual");
-  using(var f=new FileStream("Palworld_1.1_2026-12-17_v05.exe",FileMode.Open,FileAccess.Read))
+  using(var f=new FileStream("Palworld-Duo-v05.1.exe",FileMode.Open,FileAccess.Read))
   using(var r=new StreamReader(Assembly.Load(File.ReadAllBytes(f.Name)).GetManifestResourceStream("daily")))
    Must(r.ReadToEnd()==File.ReadAllText("embedded.lua"),"embedded resource");
   ClickAction("connect");

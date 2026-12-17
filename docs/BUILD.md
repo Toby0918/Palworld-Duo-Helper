@@ -6,7 +6,8 @@
 
 - Windows x64，64 位 Python 3.10 或更新版本。使用标准库，无需安装 Python 依赖。
 - .NET Framework 4.x 的 C# 编译器 `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`。
-- CE 7.7 x64 的 `C:\Program Files\Cheat Engine\lua53-64.dll`。构建脚本会在加载前校验 SHA-256，期望值为 `c95dcdfa0f60f97b43d970d77fd1bb907af4de04b500a3c89a99600b20b35bd2`。
+- Visual Studio 2022 Build Tools 的 MSVC x64 编译工具及 Windows SDK。桌面版构建和运行都不需要 CE。
+- 首次运行脚本会从 [Lua 官方源](https://www.lua.org/ftp/) 下载 `lua-5.3.6.tar.gz`，也可预先放在 `build/` 目录。每次构建都校验 SHA-256，期望值为 `fc5fd69bb8736323f026672b1b7235da613d7177e72558893a0bdcd320466d60`。
 
 ## 从仓库根目录运行
 
@@ -14,7 +15,7 @@
 python -B build.py --test
 ```
 
-在 `build/` 中生成桌面 EXE、配套 CT、离线测试程序和 `scope.tsv`。仅构建时省略 `--test`。仅分发正式 EXE 和 CT，请勿把整个构建目录作为安装包。旧式编译器可能在 EXE 中写入不同的标识与时间戳，重编译后的 EXE 哈希可能不同。
+在 `build/` 中生成桌面 EXE、配套 CT、离线测试程序和 `scope.tsv`。仅构建时省略 `--test`。请保留同一次构建生成的 EXE、`PalDuoLua53.dll` 和 `LICENSE-Lua.txt`。组装发行包请在测试通过后运行 `python -B package.py`，输出位于 `dist/`。旧式编译器可能在 EXE 中写入不同的标识与时间戳，重编译后的 EXE 哈希可能不同。
 
 ## 代码导航
 
@@ -23,6 +24,7 @@ python -B build.py --test
 | `src/core.lua` | 桌面版与 CT 共用的 48 项逻辑、角色核验、备份与开关 |
 | `src/App.cs`、`src/keys.cs` | WinForms 窗口、运行库接口、快捷键 |
 | `src/desktop.lua` | 桌面版 Lua 控件与系统调用适配 |
+| `lua_runtime.py` | 编译上游 Lua 5.3.6 x64，静态链接 C 运行库并保留 Lua 许可 |
 | `build.py` | 语法检查、生成 CT、编译 x64 桌面程序 |
 | `tests/` | 模拟数据、边界条件、开关断言、离线窗口测试 |
 

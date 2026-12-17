@@ -4,20 +4,20 @@
 
 ## 下载和校验
 
-从 [v05 发布页](https://github.com/Toby0918/Palworld-Duo-Helper/releases/tag/v05) 的 Assets 下载 `Palworld-Duo-Helper-v05-win-x64.zip` 和 `SHA256SUMS.txt`。私有仓库需要登录具有读取权限的 GitHub 账号。若只有源码，请检查下载入口。
+从 [v05.1 发布页](https://github.com/Toby0918/Palworld-Duo-Helper/releases/tag/v05.1) 的 Assets 下载 `Palworld-Duo-Helper-v05.1-win-x64.zip` 和 `SHA256SUMS.txt`。无需登录 GitHub。若只有源码，请检查下载入口。
 
 在下载目录打开 PowerShell，运行以下命令。将输出与 `SHA256SUMS.txt` 中 ZIP 对应的一行逐字符比较。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Palworld-Duo-Helper-v05-win-x64.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Palworld-Duo-Helper-v05.1-win-x64.zip
 ```
 
-解压后有桌面程序、备用 CT、可离线搜索的 HTML 说明、验证记录和快速入门。签名未提供。若文件哈希不同或来源不明确，请停止运行并重新核对。
+右键 ZIP 选择“全部解压”。包内有桌面 EXE、配套 DLL、Lua 许可、备用 CT、离线说明、验证记录和快速入门。签名未提供。若文件哈希不同或来源不明确，请停止运行并重新核对。
 
 ## 连接
 
-- **桌面版**依赖 `C:\Program Files\Cheat Engine\lua53-64.dll`。仅点击“连接游戏”后才开始连接。程序检查运行库和游戏构建。
-- **CT 版**在 CE 7.7 x64 中打开 `.CT`。先进入存档，勾选第一行启动助手。取消勾选可关闭。不要与桌面版、旧版助手或其他修改表同时使用。
+- **桌面版**无需 CE。运行 `Palworld-Duo-v05.1.exe`，同目录必须有原包的 `PalDuoLua53.dll`。仅点击“连接游戏”后才开始连接。程序检查运行库和游戏构建。
+- **备用 CT** 保留 v05 文件名和功能。仅此入口需安装 [CE 7.7 x64](https://www.cheatengine.org/downloads.php)，使用 CE 打开 `.CT`。先进入存档，勾选第一行启动助手。取消勾选可关闭。不要与桌面版、旧版助手或其他修改表同时使用。
 - **角色限制**只在本机单人世界或本人作为房主的私人世界运行。如果你是客人，由房主打开助手。无需向朋友发送存档、密码或验证码。
 
 ## 从备份开始
@@ -39,7 +39,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\Palworld-Duo-Helper-v05-win-x64.zi
 
 | 现象 | 建议 |
 | --- | --- |
-| 找不到运行库或版本不同 | 检查 CE 7.7 x64 的安装路径，或用配套 CT。不要从不明站点单独下载 DLL |
+| 找不到运行库或版本不同 | 重新下载完整 v05.1 ZIP 并全部解压到新目录，不要混用不同版本的 DLL。可创建 EXE 的快捷方式，保留原文件位置 |
 | 连接失败 | 确认只运行一个游戏进程、Steam 构建正确、进入自己创建的世界且已下坐骑，等待存档落盘 |
 | 同步按钮灰色 | 先确认恰好两人、双方角色均已载入且下坐骑。由房主勾选本次同意框 |
 | 显示“等”或“●候” | 分别检查护盾、武器弹药、出战帕鲁和主动技能。打开跟随或重开该项 |

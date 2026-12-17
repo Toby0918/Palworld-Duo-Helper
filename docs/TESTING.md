@@ -2,6 +2,16 @@
 
 [使用说明](USAGE.md) · [快捷键](HOTKEYS.md)
 
+## v05.1 便携版
+
+用正式 EXE 的 `--check-runtime` 参数检查配套 DLL、64 位整数和嵌入脚本的编译。此模式不会连接游戏或执行游戏修改。校验以 EXE 所在目录为准，测试覆盖了带空格的中文路径、缺失 DLL、错误 DLL，以及有效 DLL。可在解压目录用 PowerShell 运行以下命令。
+
+```powershell
+(Start-Process -FilePath .\Palworld-Duo-v05.1.exe -ArgumentList '--check-runtime' -WindowStyle Hidden -Wait -PassThru).ExitCode
+```
+
+返回 0 表示通过，2 表示缺文件，3 表示校验失败。其他非零值表示加载或脚本检查失败。请重新下载整包并解压到新目录。离线模型和窗口测试改用随附的 Lua 编译版本。测试机保留了原有的 CE，未在另一台全新电脑或真实双机环境验证。
+
 ## 已验证的范围
 
 | 环境 | 证据 | 限制 |

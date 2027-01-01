@@ -1223,7 +1223,7 @@ S.stop=stop S.tick=tick S.reset=reset S.master=master S.clean=clean S.live=live 
 local form
 if not desktopControl then
  form=createForm(false)
- form.Caption='幻兽帕鲁    ·    双人助手 · 测试版   v05'
+ form.Caption='幻兽帕鲁    ·    双人助手 · 测试版   v05.2'
  form.Color=0xf8f6f2
  form.Font.Name='Microsoft YaHei UI'
  local scale=math.min(math.max(1,getScreenDPI()/96),(getScreenWidth()-60)/1216,(getScreenHeight()-105)/866)

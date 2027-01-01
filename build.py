@@ -1,4 +1,4 @@
-"""Build v05.1 locally with the Windows x64 .NET compiler and upstream Lua."""
+"""Build v05.2 locally with the Windows x64 .NET compiler and upstream Lua."""
 import argparse
 import ctypes as c
 import hashlib
@@ -28,7 +28,7 @@ os.chdir(out)
 def read(p):return Path(p).read_text('utf-8-sig')
 s=read('core.lua')
 
-base='Palworld_1.1_2026-12-17_v05'
+base='Palworld_1.1_2026-12-31_v05.2'
 ct=base+'.CT'
 dll=c.CDLL(str(lua))
 dll.luaL_newstate.restype=c.c_void_p
@@ -71,12 +71,12 @@ if PalSolo11 and PalSolo11.form then PalSolo11.form.close() end
 """)
 entry(102,'Steam 1.1.0.106683    /    不要与桌面助手或其他修改表同时连接')
 entry(103,'Ctrl + F10   常用开关      /      Ctrl + F12   全部关闭      /      取消第一行勾选关闭面板')
-entry(104,'v05 双人测试版，仅限单人或私人房主和一位同伴，部分效果影响全房。标有写入的项目和获得的物品可能保存。切换世界前请先关闭。')
+entry(104,'v05.2 双人测试版，仅限单人或私人房主和一位同伴，部分效果影响全房。标有写入的项目和获得的物品可能保存。切换世界前请先关闭。')
 ET.SubElement(root,'UserdefinedSymbols')
 ET.indent(root)
 ET.ElementTree(root).write(ct,encoding='utf-8',xml_declaration=True)
 assert s in ET.parse(ct).find('.//AssemblerScript').text and ET.parse(ct).find('.//LuaScript') is None
-exe='Palworld-Duo-v05.1.exe'
+exe='Palworld-Duo-v05.2.exe'
 cs=read('App.cs').replace('// KEY_INSERT',read('keys.cs'))
 cs=cs.replace('LUA_BUILD_SHA256',runtime_hash)
 Path('compile.cs').write_text(cs,encoding='utf-8-sig')

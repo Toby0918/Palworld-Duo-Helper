@@ -1,6 +1,6 @@
 from scope import *
 import subprocess,xml.etree.ElementTree as ET
-base='Palworld_1.1_2026-12-17_v05'
+base='Palworld_1.1_2026-12-31_v05.2'
 def read(f):return Path(f).read_text('utf-8-sig')
 assert read('embedded.lua')==read('desktop.lua')+'\n'+s
 assert s in ET.parse(base+'.CT').find('.//AssemblerScript').text
@@ -16,7 +16,7 @@ harness=r'''
  static void Must(bool x,string why){if(!x)throw new Exception(why);}
  void Verify(){
   Must(!connected && handle==P.Zero && L==P.Zero && pid==0 && controls.ContainsKey("connect"),"manual");
-  using(var f=new FileStream("Palworld-Duo-v05.1.exe",FileMode.Open,FileAccess.Read))
+  using(var f=new FileStream("Palworld-Duo-v05.2.exe",FileMode.Open,FileAccess.Read))
   using(var r=new StreamReader(Assembly.Load(File.ReadAllBytes(f.Name)).GetManifestResourceStream("daily")))
    Must(r.ReadToEnd()==File.ReadAllText("embedded.lua"),"embedded resource");
   ClickAction("connect");

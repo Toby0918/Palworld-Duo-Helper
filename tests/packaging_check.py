@@ -14,14 +14,14 @@ with tempfile.TemporaryDirectory() as tmp:
     build.mkdir()
     shutil.copytree(project / 'docs', root / 'docs')
     shutil.copy2(project / 'package.py', root)
-    for name in ('Palworld-Duo-v05.1.exe', 'PalDuoLua53.dll', 'LICENSE-Lua.txt',
-                 'artifacts.json', 'core.lua', 'Palworld_1.1_2026-12-17_v05.CT'):
+    for name in ('Palworld-Duo-v05.2.exe', 'PalDuoLua53.dll', 'LICENSE-Lua.txt',
+                 'artifacts.json', 'core.lua', 'Palworld_1.1_2026-12-31_v05.2.CT'):
         shutil.copy2(project / 'build' / name, build)
     ct = next(build.glob('*.CT'))
     original = ct.read_bytes()
     cmd = [sys.executable, '-X', 'utf8', 'package.py']
     subprocess.run(cmd, cwd=root, check=True, stdout=subprocess.PIPE)
-    dest = root / 'dist' / 'v05.1'
+    dest = root / 'dist' / 'v05.2'
     bundle = next(dest.glob('*.zip'))
     sums = dest / 'SHA256SUMS.txt'
     with zipfile.ZipFile(bundle) as z:

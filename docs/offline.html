@@ -2,19 +2,19 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>帕鲁双人助手 v05.1 · 使用说明与快捷键</title>
+<title>帕鲁双人助手 v05.2 · 使用说明与快捷键</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:#18334b;font:16px/1.65 "Microsoft YaHei UI",sans-serif}main{max-width:1070px;margin:auto;padding:36px 24px 80px}header{background:#123147;color:white;padding:24px 30px;border-radius:18px}h1,h2,p{margin:8px 0}h1{font-size:32px}h2{font-size:21px;margin-top:28px}small{letter-spacing:1px;color:#8fe3d4}section{background:white;padding:16px 24px;border-radius:14px;margin:16px 0}li{margin:7px 0}ol{padding-left:23px}b{color:#006d61}em{font-style:normal;color:#914021;background:#fff0e3}kbd,code{font:14px Consolas,monospace}kbd{padding:3px 6px;border:1px solid #ced7df;border-radius:5px;background:white;white-space:nowrap}table{width:100%;border-collapse:collapse;font-size:14px;background:white}td,th{padding:12px 10px;text-align:left;border-bottom:1px solid #dfe6ea}th{background:#16405a;color:white;position:sticky;top:0}td:nth-child(2){min-width:156px}td:nth-child(4){white-space:nowrap}button,input{font:inherit;padding:6px 12px;border:1px solid #bdcfd9;border-radius:8px;background:white;margin:4px 2px}button{cursor:pointer}button.active{background:#006d61;color:white}nav{margin:15px 0}tr:hover{background:#eef9f7}.list{overflow:auto;max-height:75vh}@media print{nav{display:none}.list{max-height:none;overflow:visible}tr{break-inside:avoid}th{color:black}}
 </style>
 <main>
 <header>
 <small>PALWORLD　/　STEAM 1.1.0.106683　/　BUILD 27199634</small>
-<h1>双人助手 v05.1　测试版</h1>手动连接　·　48 项开关与操作　·　20 项可尝试双人同步</header>
+<h1>双人助手 v05.2　测试版</h1>手动连接　·　48 项开关与操作　·　20 项可尝试双人同步</header>
 <section>
 <b>只在你的私人测试世界试用</b>
 <p>本版通过了离线模拟，尚未在两台电脑间实测。双人同步在房主电脑上处理两名角色，朋友无需启动助手。朋友本地的显示、移动预测、菜单和最终结果可能不同。加入他人房间或连接专服时无法使用。</p>
 <ol>
-<li>先关闭旧助手和其他修改表。把 <b>你的私人测试世界</b> 的多人模式设为开启，由你从“开始游戏”进入。运行 Palworld-Duo-v05.1.exe，下坐骑后点<b>连接游戏</b>。核对世界名，确认是测试档。先点“立即备份”，等提示已备份。</li>
+<li>先关闭旧助手和其他修改表。把 <b>你的私人测试世界</b> 的多人模式设为开启，由你从“开始游戏”进入。运行 Palworld-Duo-v05.2.exe，下坐骑后点<b>连接游戏</b>。核对世界名，确认是测试档。先点“立即备份”，等提示已备份。</li>
 <li>仅邀一位朋友加入，双方下坐骑并等待载入。双方同意本次改动后，房主勾选右上角确认框。勾选只解除暂停，个人功能仍仅作用于房主，世界规则可能影响双方。</li>
 <li>点<b>开启双人同步</b>，再点需要的功能或用快捷键。也可先开个人功能，再开同步。房主必须先满足该功能的条件，例如穿上护盾或拿出武器。<b>●双</b> 表示房主端已为两人执行，<em>●候</em> 表示同伴条件未满足，等表示房主在等装备或帕鲁。效果以双方游戏内实测为准。</li>
 <li>只关同步会保留房主开关和世界规则。退出、换人、上坐骑或切换存档前请用 <kbd>Ctrl + F12</kbd> 全关，再点“断开并还原”。重连、身份变化或加入第三人会暂停并清除确认。若提示跳过恢复，请双方退出并重进世界。已获得的物品、经验、点数、已补的状态值和完成的建筑不会自动回滚。</li>
@@ -339,7 +339,7 @@
 </div>
 <h2>文件与备份</h2>
 <p>仅用 CT 时，首次备份或查看目录会尝试建目录。若失败，请在 <code>%LOCALAPPDATA%\Pal</code> 下新建可写的 <code>CE-Solo-Backups</code>。备份暂停时按提示恢复角色或等待双方确认，原请求会继续，断开则取消。</p>
-<p>桌面版无需安装 CE。完整解压后保留 Palworld-Duo-v05.1.exe 和 PalDuoLua53.dll 在同一个文件夹。备用 CT 用 CE 7.7 x64 打开，勾选第一行手动连接。两种入口只用一个。配置和备份沿用本机游戏目录。配置为 <code>%LOCALAPPDATA%\Pal\PalDaily05-世界编号.ini</code>，备份位于 <code>%LOCALAPPDATA%\Pal\CE-Solo-Backups</code>。自动备份仅在连接有效且未暂停时运行，约每 15 分钟一次，轮换 6 份，备份当前已落盘文件。首次联机前请另存一份测试存档。</p>
+<p>桌面版无需安装 CE。完整解压后保留 Palworld-Duo-v05.2.exe 和 PalDuoLua53.dll 在同一个文件夹。备用 CT 用 CE 7.7 x64 打开，勾选第一行手动连接。两种入口只用一个。配置和备份沿用本机游戏目录。配置为 <code>%LOCALAPPDATA%\Pal\PalDaily05-世界编号.ini</code>，备份位于 <code>%LOCALAPPDATA%\Pal\CE-Solo-Backups</code>。自动备份仅在连接有效且未暂停时运行，约每 15 分钟一次，轮换 6 份，备份当前已落盘文件。首次联机前请另存一份测试存档。</p>
 </main>
 <script>
 let group='';const query=document.querySelector('#q');function update(){let n=0;document.querySelectorAll('tbody tr').forEach(r=>{r.hidden=!!((group&&r.dataset.group!==group)||!r.textContent.toLowerCase().includes(query.value.trim().toLowerCase()));if(!r.hidden)n++});document.querySelector('#num').textContent=n+' 项'}query.oninput=update;document.querySelectorAll('button').forEach(b=>b.onclick=()=>{group=b.dataset.s;document.querySelectorAll('button').forEach(z=>z.classList.toggle('active',z===b));update()})

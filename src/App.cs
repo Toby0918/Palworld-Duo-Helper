@@ -221,7 +221,7 @@ class Daily : Form {
  }
  void Landing(string msg){
   SuspendLayout();ClearUi();SizeUi(540,350);
-  Make("section","v",32,18,476,30,"PALWORLD     /     STEAM   1.1.0.106683      ·      v05.1");
+  Make("section","v",32,18,476,30,"PALWORLD     /     STEAM   1.1.0.106683      ·      v05.2");
   Make("heading","logo",30,53,490,42,"幻兽帕鲁   双人助手 · 测试版");
   Make("note","guide",32,106,486,54,"从开始游戏进入自己的世界（单人或房主），下坐骑。\n只在点击连接时检查游戏。连接后所有修改默认关闭。");
   var b=Make("master","connect",32,180,476,51,"连接游戏");
@@ -270,7 +270,7 @@ class Daily : Form {
   }catch(Exception e){Detach("连接已停止    "+e.Message);}
  }
  Daily(){
-  Text="幻兽帕鲁  ·  双人助手 · 测试版 v05.1";BackColor=bg;FormBorderStyle=FormBorderStyle.FixedSingle;
+  Text="幻兽帕鲁  ·  双人助手 · 测试版 v05.2";BackColor=bg;FormBorderStyle=FormBorderStyle.FixedSingle;
   AutoScaleMode=AutoScaleMode.None;MaximizeBox=false;StartPosition=FormStartPosition.Manual;DoubleBuffered=true;
   Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   timer.Tick+=delegate{Poll();};

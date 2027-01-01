@@ -9,10 +9,10 @@ import zipfile
 
 project = Path(__file__).resolve().parent
 build = project / 'build'
-dest = project / 'dist' / 'v05.1'
+dest = project / 'dist' / 'v05.2'
 dest.mkdir(parents=True, exist_ok=True)
-exe = 'Palworld-Duo-v05.1.exe'
-ct = 'Palworld_1.1_2026-12-17_v05.CT'
+exe = 'Palworld-Duo-v05.2.exe'
+ct = 'Palworld_1.1_2026-12-31_v05.2.CT'
 subprocess.run([str(build / exe), '--check-runtime'], check=True, timeout=15)
 payload = {name: (build / name).read_bytes() for name in (
     exe, 'PalDuoLua53.dll', 'LICENSE-Lua.txt', ct
@@ -35,7 +35,7 @@ for src, name in [('offline.html', '双人使用说明与48项快捷键.html'),
                                   '使用说明与快捷键见同目录 HTML。')
     payload[name] = content.replace('\n', '\r\n').encode('utf-8-sig')
 
-bundle = dest / "Palworld-Duo-Helper-v05.1-win-x64.zip"
+bundle = dest / "Palworld-Duo-Helper-v05.2-win-x64.zip"
 buffer = io.BytesIO()
 with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
     for name, data in payload.items():

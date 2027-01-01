@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 base = Path.cwd()
-exe = 'Palworld-Duo-v05.1.exe'
+exe = 'Palworld-Duo-v05.2.exe'
 dll = 'PalDuoLua53.dll'
 binary = (base / exe).read_bytes()
 for text in ('Cheat Engine\\', 'lua53-64.dll'):

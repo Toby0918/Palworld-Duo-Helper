@@ -21,7 +21,7 @@ local function fileRead() return '' end
 local function store()return true end
 local function getForegroundProcess()return 0 end
 local pressed={}
-local function isKeyPressed(v)return pressed[v] end
+local function isKeyPressed(v)return pressed[v]==true end
 local controls={}
 local function desktopControl(kind,id,x,y,w,h,caption,hint)
  assert(not controls[id] and y+h<=866 and x+w<=1216,id)

@@ -2,6 +2,7 @@
 import argparse
 import ctypes as c
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -85,8 +86,15 @@ subprocess.run(args+['compile.cs'],check=True)
 subprocess.run([str(out / exe), '--check-runtime'], check=True, timeout=15)
 print('OK Lua, Win64, CT manual',exe)
 dll.lua_close(L)
+# Bind the exact CT and desktop binary produced by this successful build.
+Path('artifacts.json').write_text(json.dumps({
+    name: hashlib.sha256(Path(name).read_bytes()).hexdigest()
+    for name in (exe, ct)
+}), encoding='ascii')
 if opts.test:
-    for name in ('fixture.lua', 'checks.lua', 'fake.lua', 'scope.py', 'win_test.py', 'portable.py'):
+    for name in ('fixture.lua', 'checks.lua', 'fake.lua', 'scope.py', 'offline_lua.py', 'win_test.py', 'portable.py'):
         shutil.copyfile(project / 'tests' / name, out / name)
     for script in ('win_test.py', 'portable.py'):
         subprocess.run([sys.executable, '-B', '-X', 'utf8', script], check=True)
+    for test in ('packaging_check.py', 'backup_check.py', 'docs_check.py'):
+        subprocess.run([sys.executable, '-B', '-X', 'utf8', project / 'tests' / test], check=True)

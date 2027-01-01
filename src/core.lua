@@ -575,6 +575,24 @@ local conflicts={[12]=13,[13]=12,[23]=24,[24]=23,[33]=34,[34]=33}
 -- Snapshot only the current world's main save and player files. ZIP/STORE, no external commands.
 local home=check(os.getenv('LOCALAPPDATA'),'无法定位本地目录')..'\\Pal\\'
 local backupDir=home..'CE-Solo-Backups\\'
+local function ensureBackupDir()
+ -- Desktop Connect creates this folder. CT may be the first entry ever used.
+ if desktopControl then return end
+ local path=backupDir:sub(1,-2)
+ local function exists()
+  for _,dir in pairs(getDirectoryList(home,false)) do
+   if dir:gsub('[/\\]+$',''):lower()==path:lower() then return true end
+  end
+ end
+ local ok,ready=pcall(function()
+  if exists() then return true end
+  -- Resolve only in CE itself. The parent Pal folder already exists.
+  local mkdir=getAddressSafe('kernel32.CreateDirectoryW',true)
+  if mkdir and mkdir~=0 then executeCodeLocalEx(mkdir,{type=4,value=path},0) end
+  return exists()
+ end)
+ check(ok and ready,'备份目录不可用，请在 %LOCALAPPDATA%\\Pal 下创建 CE-Solo-Backups 并检查写入权限')
+end
 local function fileRead(p,limit)
  local f=io.open(p,'rb')
  if not f then return end
@@ -635,16 +653,18 @@ local function crc32(data)
  return c~0xffffffff
 end
 local function snapshot(guid,slot,alive)
+ ensureBackupDir()
  local r=saveFolder(guid)
  local files=paths(r)
- local total,body,central,raw=0,{},{},{}
+ local sourceBytes,total,body,central,raw=0,0,{},{},{}
  local now=os.date('*t')
  local tm=(now.hour<<11)|(now.min<<5)|(now.sec>>1)
  local day=((now.year-1980)<<9)|(now.month<<5)|now.day
  for _,path in ipairs(files) do
   check(alive(),'已离开世界')
-  local d=check(fileRead(r..path,67108864-total),'存档不可读或总量超过 64 MiB')
+  local d=check(fileRead(r..path,67108864-sourceBytes),'存档不可读或总量超过 64 MiB')
   check(#d>0,'等待游戏完成存档')
+  sourceBytes=sourceBytes+#d
   raw[path]=d
   local name=path:gsub('\\','/')
   local h=string.pack('<I2I2I2I2I2I4I4I4I2I2',20,0,0,tm,day,crc32(d),#d,#d,#name,0)
@@ -680,6 +700,14 @@ local function snapshot(guid,slot,alive)
 end
 
 local Duo
+-- Extend the low 32 bits of either entry's millisecond clock across wraps.
+local lastTick,elapsed=nil,0
+local function clockMs()
+ local current=getTickCount() & 0xffffffff
+ if lastTick then elapsed=elapsed+((current-lastTick) & 0xffffffff) end
+ lastTick=current
+ return elapsed
+end
 local function title(i)
  local x=items[i]
  return (S.active[i] and (Duo and Duo.fx[i] and '●双 ' or Duo and Duo.wait[i] and '●候 ' or '●  ') or S.pending[i] and '等  ' or (x.once and '写入  ' or ''))..x.label
@@ -843,6 +871,7 @@ local function off(i)
  if not e then return 0 end
  S.active[i]=nil Duo.release(i)
  local n=undo(e)
+ S.hostSkipped=(S.hostSkipped or 0)+n
  if (i==44 or i==45 or i==46) and live() then
   local k=i==45 and 'f' or 'q'
   local curr=i==44 and sv+0x100 or i==45 and sv+0x84 or par+0x4b0
@@ -893,7 +922,7 @@ local function toggleRaw(i)
   status((x.once and '已写入' or '已开启')..' · '..x.label..'   '..(info or x.note or ''))
  end)
  if not ok then
-  if #e.undo>0 and live() then undo(e) end
+  if #e.undo>0 and live() then S.hostSkipped=(S.hostSkipped or 0)+undo(e) end
   S.active[i]=nil Duo.release(i)
   status(items[i].label..'  |  '..tostring(err),true)
  end
@@ -921,12 +950,18 @@ local function loadPrefs()
  for k,v in d:gmatch('([a-z]+%d*)=([%d%.%-]+)') do prefs[k]=tonumber(v) end
 end
 loadPrefs()
+local waitConsent='备份暂停：等待房间稳定并确认同意'
+local waitCharacter='备份暂停：请下坐骑并等待角色恢复'
+local function backupPause()
+ if host and not allowed() then return waitConsent end
+ if Q(pc+0x338)~=pl then return waitCharacter end
+end
 local function backup(manual)
- if S.job then return end
+ if S.stopped or S.job then return end
  local idx=math.floor(os.time()/900)%6+1
  local slot=manual and os.date('%Y%m%d-%H%M%S') or 'auto'..idx
  S.job=coroutine.create(function() return snapshot(guid,slot,live) end)
- S.backnote.Caption='备份校验中…'
+ S.backnote.Caption=backupPause() or '备份校验中…'
 end
 local function save()
  local data={'version=3','follow='..(S.follow.Checked and 1 or 0),'backup='..(S.auto.Checked and 1 or 0)}
@@ -970,7 +1005,7 @@ local function clean()
 end
 function Duo.poll()
  local k,g=Duo.read()
- local now=getTickCount()
+ local now=clockMs()
  if k~=Duo.key then
   if Duo.enabled or next(S.active) or next(S.pending) then clean() end
   Duo.key=k Duo.ready=false Duo.since=now
@@ -1002,7 +1037,7 @@ function Duo.start()
  Duo.previous=g
  Duo.partner=setFor(g.pc,g.ps,g.pl,g.par,g.ind,g.ind+0x3e0,g.mv,g.inv,0,true)
  Duo.enabled=true S.sync.Caption='● 关闭双人同步'
- Duo.maintain(getTickCount()) Duo.paint()
+ Duo.maintain(clockMs()) Duo.paint()
  status('双人同步实验版  /  请双方实际核对效果。关闭双人同步仍保留房主功能。')
 end
 local function master()
@@ -1101,7 +1136,17 @@ end
 local function stop()
  if S.stopped then return end
  S.stopped=true S.job=nil
- if live() then reset() else pcall(exitShared) end
+ S.restoreWarning='无法核实还原结果，请双方重进世界。'
+ if live() then
+  reset()
+  S.restoreWarning=nil
+ else
+  pcall(exitShared)
+ end
+ if Duo.skipped>0 or (S.hostSkipped or 0)>0 then
+  S.restoreWarning=('本次连接跳过恢复：房主 %d 处、同伴 %d 处。'):format(S.hostSkipped or 0,Duo.skipped)
+   ..(S.restoreWarning or '请双方重进世界。')
+ end
 end
 local function tick()
  if S.busy or S.stopped then return end
@@ -1109,9 +1154,13 @@ local function tick()
  if host then
   local n=I(gs+0x2b0)
   if S.count~=n then S.count=n S.worldLabel.Caption='房主 · '..tostring(n)..' 人    '..worldName end
-  if not Duo.poll() then return end
+  if not Duo.poll() then
+   if S.job then S.backnote.Caption=waitConsent end
+   return
+  end
  end
  if Q(pc+0x338)~=pl then
+  if S.job then S.backnote.Caption=waitCharacter end
   if Duo.enabled or next(S.active) or next(S.pending) then clean() status('已切换角色，全部关闭。下坐骑后可重新开启。',true) end
   return
  end
@@ -1127,13 +1176,13 @@ local function tick()
    if down and not prev then
     local chord=modifiers()
     if chord=='' then chord=m end
-    local fallback=chord=='' and S.modTime and getTickCount()-S.modTime<75
+    local fallback=chord=='' and S.modTime and clockMs()-S.modTime<75
     if fallback then chord=S.lastMod end
     for i,x in ipairs(items) do if vk==x.vk and chord==x.mod then if not (x.once and fallback) then toggle(i) end break end end
    end
    S.keys[vk]=down
   end
-  if m~='' then S.lastMod=m S.modTime=getTickCount() end
+  if m~='' then S.lastMod=m S.modTime=clockMs() end
   local f12=isKeyPressed(123)
   local f10=isKeyPressed(121)
   if m=='C' and f10 and not S.masterDown then master() end
@@ -1142,12 +1191,13 @@ local function tick()
   S.clearDown=f12
  end
 
- local now=getTickCount()
+ local now=clockMs()
  if S.auto.Checked and (not S.nextBackup or now>=S.nextBackup) then
   S.nextBackup=now+900000
   backup(false)
  elseif not S.auto.Checked then S.nextBackup=nil end
  if S.job then
+  if S.backnote.Caption~='备份校验中…' then S.backnote.Caption='备份校验中…' end
   local ok,res=coroutine.resume(S.job)
   if not ok or coroutine.status(S.job)=='dead' then
    S.job=nil
@@ -1246,7 +1296,11 @@ add('master','master',20,678,220,43,'常用开关   Ctrl + F10').OnClick=master
 add('off','off',251,678,210,43,'全部关闭   Ctrl + F12').OnClick=clean
 add('button','save',472,678,150,43,'保存配置').OnClick=save
 add('button','backup',632,678,153,43,'立即备份').OnClick=function() backup(true) end
-add('button','folder',817,705,175,32,'查看备份').OnClick=function() shellExecute(backupDir) end
+add('button','folder',817,705,175,32,'查看备份').OnClick=function()
+ local ok,err=pcall(ensureBackupDir)
+ if not ok then status(tostring(err),true) return end
+ shellExecute(backupDir)
+end
 add('off','disconnect',1007,705,190,32,'断开并还原').OnClick=function() if form then form.close() else S.disconnect=true end end
 S.status=add('note','status',20,746,1176,30,'')
 add('key','foot',20,784,1190,28,'STEAM   1.1.0.106683     /     单人或本机房主，部分效果影响整个房间     /     切换世界前请断开。关闭修改不会撤销已获得的物品、点数和进度。')
@@ -1254,7 +1308,13 @@ status('已连接，修改全部关闭。勾选左侧方框并按常用开关，
 if form then
  local timer=createTimer(form,false)
  S.timer=timer timer.Interval=22
- form.OnClose=function() timer.Enabled=false pcall(stop) PalSolo11=nil return caFree end
+ form.OnClose=function()
+  timer.Enabled=false
+  local ok=pcall(stop)
+  PalSolo11=nil
+  if not ok or S.restoreWarning then showMessage(S.restoreWarning or '无法核实还原结果，请双方重进世界。') end
+  return caFree
+ end
  timer.OnTimer=function()
   local ok,why=pcall(tick)
   if not ok or S.stopped then

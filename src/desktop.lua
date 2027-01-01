@@ -52,4 +52,7 @@ end
 function desktopClick(id) local c=controls[id] if c and c.OnClick then c.OnClick() end end
 function getTickCount() return call('time') end
 function desktopTimer() if PalSolo11 then PalSolo11.tick() if PalSolo11.stopped then call('halt') end end end
-function desktopClose() if PalSolo11 then PalSolo11.stop() end end
+function desktopClose() if PalSolo11 then
+ PalSolo11.stop()
+ if PalSolo11.restoreWarning then call('restoreWarning',PalSolo11.restoreWarning) end
+end end

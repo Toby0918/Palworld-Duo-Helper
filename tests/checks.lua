@@ -3,7 +3,24 @@ tick() now=1200 tick()
 assert(localPlayer() and not allowed() and Duo.ready and S.consent.Enabled,S.last)
 S.sync.OnClick() assert(not Duo.enabled)
 assert(not toggle(1) and not toggle(3) and not next(S.active) and not next(S.pending))
+local snapshots=0
+snapshot=function()
+ coroutine.yield()
+ snapshots=snapshots+1
+ return 'test'
+end
+controls.backup.OnClick()
+tick()
+assert(S.backnote.Caption:find('确认同意') and not next(S.active) and snapshots==0)
 S.consent.Checked=true tick() assert(allowed() and S.sync.Enabled)
+assert(S.backnote.Caption:find('校验中'))
+M[pc+0x338]=0 tick()
+assert(S.backnote.Caption:find('下坐骑') and snapshots==0)
+M[pc+0x338]=pl S.consent.Checked=false tick()
+assert(S.backnote.Caption:find('确认同意') and not next(S.active))
+controls.backup.OnClick()
+S.consent.Checked=true tick() tick()
+assert(not S.job and snapshots==1)
 S.slot=1
 local baseline=M
 local results={}
@@ -76,4 +93,31 @@ assert(Duo.skipped==2 and Q(par+delta+0xcb)==1 and not S.consent.Checked and not
 fresh() tick() now=now+1300 tick() S.consent.Checked=true tick()
 S.sync.OnClick() assert(toggle(1)) M[pc+delta+0x518]=0 tick() assert(not allowed() and not S.consent.Checked)
 host=false assert(allowed()) assert(toggle(1)) assert(not Duo.enabled) clean()
+-- A new pair stabilizes across wrap; periodic work must remain scheduled.
+host=true fresh()
+now=0xffffffff-500
+tick()
+now=498 tick() assert(not Duo.ready)
+now=499 tick() assert(Duo.ready)
+S.consent.Checked=true tick() S.sync.OnClick()
+now=0xffffffff-40 tick()
+S.auto.Checked=true tick()
+local refreshAt,pinAt=S.nextRefresh,Duo.nextPin
+pressed={[17]=true} tick()
+now=40 pressed={[97]=true} tick()
+assert(S.active[1] and Duo.fx[1]) -- stale Ctrl must not modify the chord
+pressed={} tick()
+assert(snapshots==2 and S.nextRefresh==refreshAt and Duo.nextPin==pinAt)
+now=659 tick()
+assert(S.nextRefresh>refreshAt and Duo.nextPin>pinAt)
+now=899958 tick() assert(not S.job)
+now=899959 tick() assert(S.job)
+tick() tick() assert(snapshots==3 and not S.job)
+now=1799959 tick() tick() assert(snapshots==4)
+clean()
+controls.backup.OnClick()
+live=function() return false end
+stop()
+controls.backup.OnClick()
+assert(not S.job and S.restoreWarning:find('无法核实'))
 return table.concat(results,'\n')

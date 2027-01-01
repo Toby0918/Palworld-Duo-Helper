@@ -17,6 +17,13 @@ python -B build.py --test
 
 在 `build/` 中生成桌面 EXE、配套 CT、离线测试程序和 `scope.tsv`。仅构建时省略 `--test`。请保留同一次构建生成的 EXE、`PalDuoLua53.dll` 和 `LICENSE-Lua.txt`。组装发行包请在测试通过后运行 `python -B package.py`，输出位于 `dist/`。旧式编译器可能在 EXE 中写入不同的标识与时间戳，重编译后的 EXE 哈希可能不同。
 
+## 回归检查
+
+- 离线窗口和角色模型检查正常断开、跳过恢复提示、暂停和继续备份。桌面版从 Environment.TickCount 取得无符号 32 位毫秒值，CT 使用宿主提供的 getTickCount。共用逻辑按相邻读数的低 32 位差值累计时间，测试覆盖回绕前后的同伴等待、按键时限、刷新和每 15 分钟备份。两次采样之间须短于一次完整回绕（约 49.7 天）。
+- 备份测试在临时目录模拟 CT 的建目录接口，用真实 ZIP 写入逻辑检查 64 MiB 上下边界、CRC、文件内容及旧备份保留。该测试不启动 CE，也不接触真实存档。
+- 从 scope.tsv 读取 48 项离线结果，核对 HOTKEYS.md 和 offline.html 的编号、名称、按键、默认值和范围，包括 20 项双人标记及 HTML 筛选分组。
+- 构建在 build/artifacts.json 记录同批 EXE 和 CT 的摘要。打包时保留构建目录中的清单和 core.lua，缺失或不匹配时重新构建。测试用副本核对正常 ZIP、校验清单和五种异常 CT 对原产物的保护。
+
 ## 代码导航
 
 | 位置 | 内容 |

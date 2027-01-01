@@ -103,6 +103,7 @@ class Daily : Form {
 
  double scale;
  Label notice;
+ string restoreWarning;
  static byte[] Data(P l,int i){
   P len; P p=lua_tolstring(l,i,out len); if(p==P.Zero)return new byte[0];
   byte[] d=new byte[len.ToInt32()];Marshal.Copy(p,d,0,d.Length);return d;
@@ -176,6 +177,7 @@ class Daily : Form {
       c.ForeColor=on?Color.White:pending?rust:ink;
      }break;
    }return true;}
+   case "restoreWarning":restoreWarning=Str(l,2);return true;
    case "halt":disconnect=true;return true;
    default:throw new Exception(op);
   }
@@ -238,13 +240,17 @@ class Daily : Form {
   }catch(Exception e){ResumeLayout();Detach("未连接    "+e.Message);}
  }
  void Detach(string msg){
-  timer.Stop();KeysForGame(false);
+  timer.Stop();KeysForGame(false);restoreWarning=null;
   if(L!=P.Zero){
-   try{if(connected)Run("desktopClose()");}catch{msg="连接已停止，部分值可能未恢复，请重启游戏。";}
+   try{if(connected)Run("desktopClose()");}catch{restoreWarning="无法核实还原结果，请双方重进世界。";}
    lua_close(L);L=P.Zero;
   }
   if(handle!=P.Zero)CloseHandle(handle);
   handle=P.Zero;pid=0;addr=P.Zero;connected=false;disconnect=false;
+  if(restoreWarning!=null){
+   if(closing)MessageBox.Show(restoreWarning,"还原提醒");
+   else msg=restoreWarning+" "+msg;
+  }
   if(!closing)Landing(msg);
  }
  void ClickAction(string id){

@@ -5,6 +5,8 @@ def read(f):return Path(f).read_text('utf-8-sig')
 assert read('embedded.lua')==read('desktop.lua')+'\n'+s
 assert s in ET.parse(base+'.CT').find('.//AssemblerScript').text
 app=read('desktop.lua')+'\n'+read('fixture.lua').split('--ORIGINAL')[0]+read('fake.lua').split('local controls={}')[0]+'\n'+logic+"""
+changeGuest=function() M[conn+12]=999 end
+changeHost=function() M[par+0xcb]=7 end
 probe=function(dt) now=now+dt tick() end
 """
 assert 'openProcess(pid) end' not in app and 'native("connect"' not in app
@@ -33,6 +35,12 @@ harness=r'''
   Must(!controls["b1"].Text.StartsWith("●") && !controls["bDuo"].Text.StartsWith("●"),"clear");
   ClickAction("disconnect");
   Must(!connected && handle==P.Zero && controls.ContainsKey("connect"),"detached");
+  Must(!notice.Text.Contains("重进"),"false warning");
+  ClickAction("connect"); timer.Stop(); Run("probe(0) probe(1300)");
+  ((CheckBox)controls["consent"]).Checked=true;
+  Run("probe(100)"); ClickAction("bDuo"); ClickAction("b1");
+  Run("changeGuest() changeHost()"); ClickAction("disconnect");
+  Must(notice.Text.Contains("房主 1 处") && notice.Text.Contains("同伴 2 处") && notice.Text.Contains("双方重进"),notice.Text);
  }
  [STAThread]static int Main(){
   try{SetProcessDPIAware();Application.EnableVisualStyles();using(var d=new Daily())d.Verify();return 0;}
